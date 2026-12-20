@@ -1,4 +1,4 @@
-# Cai dat 4 repo + 3 skill tren Windows 10. Chay bang PowerShell (khong can admin).
+# Cai dat repo va skill tren Windows 10. Chay bang PowerShell (khong can admin).
 # Chay lai nhieu lan van an toan: repo da co thi chi cap nhat.
 # Dung: powershell -ExecutionPolicy Bypass -File .\install-windows.ps1
 
@@ -28,8 +28,8 @@ function Ensure-Tool($cmd, $wingetId) {
     }
 }
 
-function Ensure-Repo($url, $name) {
-    $path = Join-Path $tools $name
+function Ensure-Repo($url, $name, $path = $null) {
+    if (-not $path) { $path = Join-Path $tools $name }
     if (Test-Path (Join-Path $path ".git")) {
         Write-Host "Updating $name"
         git -C $path pull --ff-only
@@ -69,12 +69,27 @@ Ensure-Repo "https://github.com/doorlessai/explainer-video"       "explainer-vid
 Ensure-Repo "https://github.com/cth9191/animate"                  "animate"
 Ensure-Repo "https://github.com/Vincentwei1021/video-shotcraft"   "video-shotcraft"
 Ensure-Repo "https://github.com/nexu-io/open-design"              "open-design"
+# Video skills (xem CHON-SKILL.md). lemo-opuscar clone thang vao ~\lemo-opuscar vi skill cua no tim thu vien o day.
+Ensure-Repo "https://github.com/Kianzzz/xilo-opus-video"          "xilo-opus-video"
+Ensure-Repo "https://github.com/lemomo-ai/lemo-opuscar"           "lemo-opuscar" (Join-Path $HOME "lemo-opuscar")
+Ensure-Repo "https://github.com/chuspeeism/dashi-animationstyle"  "dashi-animationstyle"
+Ensure-Repo "https://github.com/alchaincyf/huashu-art-motion"     "huashu-art-motion"
+Ensure-Repo "https://github.com/WaterDJiang/Wattter_openSkills"   "Wattter_openSkills"
+Ensure-Repo "https://github.com/solplum/anything2video"           "anything2video"
+Ensure-Repo "https://github.com/khoitran279/claude-skill"         "claude-skill"
 
 Step "3/6 Link skills into $skills"
 New-Item -ItemType Directory -Path $skills -Force | Out-Null
 Ensure-Junction (Join-Path $skills "explainer-video") (Join-Path $tools "explainer-video\skills\explainer-video")
 Ensure-Junction (Join-Path $skills "animate")         (Join-Path $tools "animate\plugins\animate\skills\animate")
 Ensure-Junction (Join-Path $skills "video-shotcraft") (Join-Path $tools "video-shotcraft")
+Ensure-Junction (Join-Path $skills "xilo-opus-video")      (Join-Path $tools "xilo-opus-video\skills\xilo-opus-video")
+Ensure-Junction (Join-Path $skills "lemo-opuscar")         (Join-Path $HOME "lemo-opuscar\plugin\skills\lemo-opuscar")
+Ensure-Junction (Join-Path $skills "dashi-animationstyle") (Join-Path $tools "dashi-animationstyle")
+Ensure-Junction (Join-Path $skills "huashu-art-motion")    (Join-Path $tools "huashu-art-motion")
+Ensure-Junction (Join-Path $skills "wtt-code-video-studio") (Join-Path $tools "Wattter_openSkills\wattter_skills\wtt-code-video-studio")
+Ensure-Junction (Join-Path $skills "anything2video")       (Join-Path $tools "anything2video")
+Ensure-Junction (Join-Path $skills "mg-styles-15")         (Join-Path $tools "claude-skill\skills\mg-styles-15")
 
 Step "4/6 explainer-video + Playwright + faster-whisper"
 Push-Location (Join-Path $tools "explainer-video")
@@ -104,7 +119,7 @@ if (Get-Command fnm -ErrorAction SilentlyContinue) {
 
 Step "6/6 Summary"
 if ($failed.Count -eq 0) {
-    Write-Host "Done. Reopen Claude Code to see the skills: explainer-video, animate, video-shotcraft." -ForegroundColor Green
+    Write-Host "Done. Reopen Claude Code to see the skills: explainer-video, animate, video-shotcraft, xilo-opus-video, lemo-opuscar, dashi-animationstyle, huashu-art-motion, wtt-code-video-studio, anything2video, mg-styles-15." -ForegroundColor Green
     Write-Host "To run open-design: open a NEW PowerShell, then:"
     Write-Host "  fnm env --use-on-cd | Out-String | Invoke-Expression; fnm use 24"
     Write-Host "  cd $tools\open-design; corepack pnpm tools-dev"

@@ -157,6 +157,48 @@
       "commit": "aed9cfd3277740755f6bfc1155c7aa645403b760",
       "sourceType": "github",
       "skillPath": "skills/gsap-plugins/SKILL.md"
+    },
+    "xilo-opus-video": {
+      "source": "Kianzzz/xilo-opus-video",
+      "commit": "f2cd828e2692e7186186408ee01a936707c2c38d",
+      "sourceType": "github",
+      "skillPath": "skills/xilo-opus-video/SKILL.md"
+    },
+    "lemo-opuscar": {
+      "source": "lemomo-ai/lemo-opuscar",
+      "commit": "439b98af08b04400f8fd8a8dd19cd773c0c96532",
+      "sourceType": "github",
+      "skillPath": "plugin/skills/lemo-opuscar/SKILL.md"
+    },
+    "dashi-animationstyle": {
+      "source": "chuspeeism/dashi-animationstyle",
+      "commit": "aa620f3b859aa5d191b783b2eb0fb59263731c76",
+      "sourceType": "github",
+      "skillPath": "SKILL.md"
+    },
+    "huashu-art-motion": {
+      "source": "alchaincyf/huashu-art-motion",
+      "commit": "ca7faa69ef7fd4e811a097ed4363d04810767157",
+      "sourceType": "github",
+      "skillPath": "SKILL.md"
+    },
+    "wtt-code-video-studio": {
+      "source": "WaterDJiang/Wattter_openSkills",
+      "commit": "232444f0dca7c4efa3da61162cefa0191ab552e2",
+      "sourceType": "github",
+      "skillPath": "wattter_skills/wtt-code-video-studio/SKILL.md"
+    },
+    "video-shotcraft": {
+      "source": "Vincentwei1021/video-shotcraft",
+      "commit": "71d8bb7baa8c06a1bf74e2b6b6ce25169f314dc1",
+      "sourceType": "github",
+      "skillPath": "SKILL.md"
+    },
+    "anything2video": {
+      "source": "solplum/anything2video",
+      "commit": "38fd85ad52802f09310a1804bd71c24094b7bc9c",
+      "sourceType": "github",
+      "skillPath": "SKILL.md"
     }
   }
 }
