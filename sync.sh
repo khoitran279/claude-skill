@@ -78,3 +78,9 @@ if os.path.isfile(f"{tools}/package.json"):
     if bad:
         print("VERIFY MISSING libs:", ", ".join(bad))
 PY
+
+# Cài Gemini CLI (lệnh: gemini -m gemini-3.5-flash-lite -p "việc cần làm"). Không làm hỏng sync nếu lỗi.
+# Cần GEMINI_API_KEY (trong cloud khóa thật do proxy tiêm) và GEMINI_CLI_TRUST_WORKSPACE=true để chạy không tương tác.
+if command -v npm >/dev/null 2>&1 && ! command -v gemini >/dev/null 2>&1; then
+  npm i -g @google/gemini-cli --no-audit --no-fund --silent && echo "installed gemini CLI" || echo "WARN: gemini CLI install failed"
+fi
