@@ -19,14 +19,35 @@ for name, s in json.load(open(lock))["skills"].items():
         continue
     tmp = tempfile.mkdtemp()
     try:
-        subprocess.run(["git", "clone", "-q", "--depth", "1", f"https://github.com/{s['source']}", tmp], check=True)
+        url = f"https://github.com/{s['source']}"
+        sub = os.path.dirname(s["skillPath"])
+        try:
+            # Skill nằm trong thư mục con: chỉ tải thư mục đó (nhanh hơn nhiều với repo lớn).
+            if not sub:
+                raise subprocess.CalledProcessError(1, "no-subdir")
+            subprocess.run(["git", "clone", "-q", "--depth", "1", "--filter=blob:none", "--sparse", url, tmp], check=True)
+            subprocess.run(["git", "-C", tmp, "sparse-checkout", "set", sub], check=True)
+        except subprocess.CalledProcessError:
+            shutil.rmtree(tmp, ignore_errors=True)
+            tmp = tempfile.mkdtemp()
+            subprocess.run(["git", "clone", "-q", "--depth", "1", url, tmp], check=True)
         if s.get("commit"):
             subprocess.run(["git", "-C", tmp, "fetch", "-q", "--depth", "1", "origin", s["commit"]], check=False)
             subprocess.run(["git", "-C", tmp, "checkout", "-q", s["commit"]], check=False)
         src = os.path.dirname(os.path.join(tmp, s["skillPath"]))
         out = os.path.join(dest, name)
         shutil.rmtree(out, ignore_errors=True)
-        shutil.copytree(src, out, ignore=shutil.ignore_patterns(".git"))
+        shutil.copytree(src, out, ignore=shutil.ignore_patterns(".git"), ignore_dangling_symlinks=True)
+        # Giữ lại symlink treo như bản gốc (vd. template/public/hanzi -> ../node_modules/..., chỉ có hiệu lực sau npm ci).
+        for dp, dns, fns in os.walk(src):
+            dns[:] = [d for d in dns if d != ".git"]
+            for n in dns + fns:
+                p = os.path.join(dp, n)
+                if os.path.islink(p) and not os.path.exists(p):
+                    q = os.path.join(out, os.path.relpath(p, src))
+                    os.makedirs(os.path.dirname(q), exist_ok=True)
+                    if not os.path.lexists(q):
+                        os.symlink(os.readlink(p), q)
         print("synced", name)
     except Exception as e:
         print("FAILED", name, e)
